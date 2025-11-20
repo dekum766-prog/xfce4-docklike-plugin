@@ -322,15 +322,29 @@ G_GNUC_END_IGNORE_DEPRECATIONS
 	// Window Name: Untitled - Google Chrome, Window Class Group: Google-chrome
 	// Window Name: New Tab - Chromium, Window Class Group: Chromium
 
-	bool isGenericWebApp(const char* windowName, const char* windowClassGroup) {
-		
-		g_debug("Window Name: %s, Window Class Group: %s", windowName, windowClassGroup);
-		
-		return (windowName != nullptr && windowName[0] != '\0' &&
-				windowClassGroup != nullptr && windowClassGroup[0] != '\0' &&
-				(
-					(std::string(windowClassGroup) == "Google-chrome" && std::string(windowName).find("Google Chrome") == std::string::npos) ||
-					(std::string(windowClassGroup) == "Chromium" && std::string(windowName).find("Chromium") == std::string::npos)
-				));
-	}
-} // namespace Wnck
+	bool isGenericWebApp(const char* windowName, const char* windowClassGroup)
+{
+    g_debug("Window Name: %s, Window Class Group: %s", windowName, windowClassGroup);
+
+    if (!windowName || windowName[0] == '\0' ||
+        !windowClassGroup || windowClassGroup[0] == '\0') {
+        return false;
+    }
+
+    std::string name(windowName);
+    std::string cls(windowClassGroup);
+
+    // Chrome PWA
+    if (cls == "Google-chrome" && name.find("Google Chrome") == std::string::npos)
+        return true;
+
+    // Chromium PWA
+    if (cls == "Chromium" && name.find("Chromium") == std::string::npos)
+        return true;
+
+    // Brave PWA (NEW)
+    if (cls == "Brave-browser" && name.find("Brave") == std::string::npos)
+        return true;
+
+    return false;
+}

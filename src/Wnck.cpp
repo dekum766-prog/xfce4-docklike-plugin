@@ -347,4 +347,6 @@ G_GNUC_END_IGNORE_DEPRECATIONS
         return true;
 
     return false;
-}
+}   // end of isGenericWebApp()
+
+}   // end of namespace Wnck
